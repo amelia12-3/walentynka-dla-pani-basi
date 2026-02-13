@@ -2,82 +2,92 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Walentynka 💘</title>
+<title>Dla Pani Basi 💖</title>
+
 <style>
 body {
   margin: 0;
   overflow: hidden;
   font-family: Arial, sans-serif;
-  text-align: center;
-  background: linear-gradient(135deg, #ff9ecf, #ff4d88);
-  color: white;
 }
 
-.container {
-  margin-top: 20vh;
+.background {
+  position: fixed;
+  width: 100%;
+  height: 100vh;
+  background: url("IMG_1520.jpeg") no-repeat center center/cover;
+}
+
+.overlay {
+  position: fixed;
+  width: 100%;
+  height: 100vh;
+  background: rgba(0,0,0,0.35);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
 }
 
 h1 {
-  font-size: 40px;
-  margin-bottom: 10px;
-}
-
-h2 {
-  font-weight: normal;
+  font-size: 45px;
+  text-shadow: 2px 2px 10px black;
 }
 
 button {
   font-size: 22px;
-  padding: 12px 25px;
+  padding: 12px 30px;
   margin: 15px;
   border: none;
-  border-radius: 12px;
+  border-radius: 30px;
   cursor: pointer;
   transition: 0.3s;
 }
 
 #yes {
-  background-color: white;
-  color: #ff4d88;
-}
-
-#yes:hover {
-  transform: scale(1.1);
-}
-
-#no {
-  background-color: #333;
+  background: #ff4d88;
   color: white;
 }
 
+#no {
+  background: white;
+  color: #ff4d88;
+}
+
 .heart {
-  position: absolute;
-  font-size: 22px;
-  animation: fall linear infinite;
+  position: fixed;
+  font-size: 24px;
+  animation: fall 5s linear infinite;
 }
 
 @keyframes fall {
-  0% { transform: translateY(-10vh); }
-  100% { transform: translateY(110vh); }
+  0% { transform: translateY(-10vh); opacity: 1; }
+  100% { transform: translateY(110vh); opacity: 0; }
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
-  <h1>Pani Basiu 😏</h1>
-  <h2>Czy zostaniesz moją Walentynką? 💖</h2>
+<div class="background"></div>
 
-  <button id="yes" onclick="yes()">TAK 💕</button>
+<div class="overlay">
+  <h1>Pani Basiu… 💕<br>Czy zostaniesz moją walentynką? 😍</h1>
+  <button id="yes" onclick="yes()">TAK 💖</button>
   <button id="no" onmouseover="move()">NIE 🙈</button>
 </div>
 
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
 <script>
 function yes() {
-  document.body.innerHTML =
-    "<h1 style='margin-top:30vh;'>YEEEES 😍💘 Wiedziałem! 💖</h1>";
-  for (let i = 0; i < 60; i++) {
+  document.querySelector(".overlay").innerHTML =
+  "<h1>YEEEES 😍💖 Wiedziałem! 💕</h1>";
+  for (let i = 0; i < 50; i++) {
     createHeart();
   }
 }
@@ -101,8 +111,6 @@ function createHeart() {
     heart.remove();
   }, 5000);
 }
-
-setInterval(createHeart, 300);
 </script>
 
 </body>
